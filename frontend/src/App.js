@@ -1,14 +1,52 @@
+// App.js
+// Main application with theme support
+
 import { PipelineToolbar } from './toolbar';
 import { PipelineUI } from './ui';
 import { SubmitButton } from './submit';
+import { ThemeProvider, useTheme } from './ThemeContext';
+import { ReactFlowProvider } from 'reactflow';
+import './index.css';
 
-function App() {
+const ThemeToggle = () => {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <div>
+    <button className="theme-toggle" onClick={toggleTheme}>
+      <span className="theme-toggle-icon">
+        {theme === 'dark' ? '🌙' : '☀️'}
+      </span>
+      <span className="theme-toggle-label">
+        {theme === 'dark' ? 'Dark' : 'Light'}
+      </span>
+    </button>
+  );
+};
+
+const AppContent = () => {
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="app-logo">
+          ⚡ <span>VectorShift</span>
+        </div>
+        <ThemeToggle />
+      </header>
+
       <PipelineToolbar />
       <PipelineUI />
       <SubmitButton />
     </div>
+  );
+};
+
+function App() {
+  return (
+    <ThemeProvider>
+      <ReactFlowProvider>
+        <AppContent />
+      </ReactFlowProvider>
+    </ThemeProvider>
   );
 }
 
