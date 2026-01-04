@@ -1,9 +1,10 @@
 // App.js
-// Main application with theme support
+// Main application with theme support and stats panel
 
 import { PipelineToolbar } from './toolbar';
 import { PipelineUI } from './ui';
 import { SubmitButton } from './submit';
+import { StatsPanel } from './StatsPanel';
 import { ThemeProvider, useTheme } from './ThemeContext';
 import { ReactFlowProvider } from 'reactflow';
 import './index.css';
@@ -30,7 +31,10 @@ const AppContent = () => {
         <div className="app-logo">
           ⚡ <span>VectorShift</span>
         </div>
-        <ThemeToggle />
+        <div className="header-right">
+          <StatsPanel />
+          <ThemeToggle />
+        </div>
       </header>
 
       <PipelineToolbar />
