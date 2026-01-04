@@ -1,23 +1,25 @@
-// toolbar.js - Updated
+// toolbar.js
+// Node palette toolbar with draggable nodes
+
 import { DraggableNode } from './draggableNode';
 
 export const PipelineToolbar = () => {
-    return (
-        <div style={{ padding: '10px' }}>
-            <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                {/* Original Nodes */}
-                <DraggableNode type='customInput' label='Input' />
-                <DraggableNode type='llm' label='LLM' />
-                <DraggableNode type='customOutput' label='Output' />
-                <DraggableNode type='text' label='Text' />
-                
-                {/* New Nodes */}
-                <DraggableNode type='filter' label='Filter' />
-                <DraggableNode type='transform' label='Transform' />
-                <DraggableNode type='merge' label='Merge' />
-                <DraggableNode type='delay' label='Delay' />
-                <DraggableNode type='condition' label='Condition' />
-            </div>
-        </div>
-    );
+  return (
+    <div className="toolbar">
+      <h2 className="toolbar-title">
+        🎨 Node Palette
+      </h2>
+      <div className="toolbar-nodes">
+        <DraggableNode type='customInput' label='Input' emoji='📥' />
+        <DraggableNode type='llm' label='LLM' emoji='🤖' />
+        <DraggableNode type='customOutput' label='Output' emoji='📤' />
+        <DraggableNode type='text' label='Text' emoji='📝' />
+        <DraggableNode type='filter' label='Filter' emoji='🔍' />
+        <DraggableNode type='transform' label='Transform' emoji='⚡' />
+        <DraggableNode type='merge' label='Merge' emoji='🔗' />
+        <DraggableNode type='delay' label='Delay' emoji='⏱️' />
+        <DraggableNode type='condition' label='Condition' emoji='🔀' />
+      </div>
+    </div>
+  );
 };
