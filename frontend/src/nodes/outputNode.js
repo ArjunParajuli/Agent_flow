@@ -1,3 +1,6 @@
+// outputNode.js
+// Output node component
+
 import { useState } from 'react';
 import { BaseNode } from './BaseNode';
 
@@ -6,29 +9,32 @@ export const OutputNode = ({ id, data }) => {
   const [outputType, setOutputType] = useState(data.outputType || 'Text');
 
   const config = {
-    title: 'Output',
-    handles: [
-      { type: 'target', id: 'value' }
-    ],
+    title: '📤 Output',
+    handles: [{ type: 'target', id: 'value' }],
     content: (
-      <>
-        <label>
+      <div>
+        <label className="node-label">
           Name:
-          <input 
-            type="text" 
-            value={currName} 
-            onChange={(e) => setCurrName(e.target.value)} 
+          <input
+            type="text"
+            className="node-input"
+            value={currName}
+            onChange={(e) => setCurrName(e.target.value)}
           />
         </label>
-        <label>
+        <label className="node-label" style={{ marginTop: '8px', display: 'block' }}>
           Type:
-          <select value={outputType} onChange={(e) => setOutputType(e.target.value)}>
+          <select
+            className="node-select"
+            value={outputType}
+            onChange={(e) => setOutputType(e.target.value)}
+          >
             <option value="Text">Text</option>
-            <option value="File">Image</option>
+            <option value="Image">Image</option>
           </select>
         </label>
-      </>
-    )
+      </div>
+    ),
   };
 
   return <BaseNode id={id} data={data} config={config} />;
